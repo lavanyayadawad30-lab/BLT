@@ -100,13 +100,13 @@
                 //set the step
                 currentItem.step = introItems.length + 1;
                 //use querySelector function only when developer used CSS selector
-                if (typeof(currentItem.element) === 'string') {
+                if (typeof (currentItem.element) === 'string') {
                     //grab the element with given selector from the page
                     currentItem.element = document.querySelector(currentItem.element);
                 }
 
                 //intro without element
-                if (typeof(currentItem.element) === 'undefined' || currentItem.element == null) {
+                if (typeof (currentItem.element) === 'undefined' || currentItem.element == null) {
                     var floatingElementQuery = document.querySelector(".introjsFloatingElement");
 
                     if (floatingElementQuery == null) {
@@ -133,7 +133,9 @@
                 return false;
             }
 
-            //first add intro items with data-step
+            var autoSteps = [];
+            var nextStep = 0;
+
             for (var i = 0, elmsLength = allIntroSteps.length; i < elmsLength; i++) {
                 var currentElement = allIntroSteps[i];
 
@@ -153,34 +155,31 @@
                         highlightClass: currentElement.getAttribute('data-highlightClass'),
                         position: currentElement.getAttribute('data-position') || this._options.tooltipPosition
                     };
+                } else {
+                    autoSteps.push(currentElement);
                 }
             }
 
             //next add intro items without data-step
-            //todo: we need a cleanup here, two loops are redundant
-            var nextStep = 0;
-            for (var i = 0, elmsLength = allIntroSteps.length; i < elmsLength; i++) {
-                var currentElement = allIntroSteps[i];
+            for (var i = 0; i < autoSteps.length; i++) {
+                var currentElement = autoSteps[i];
 
-                if (currentElement.getAttribute('data-step') == null) {
-
-                    while (true) {
-                        if (typeof introItems[nextStep] == 'undefined') {
-                            break;
-                        } else {
-                            nextStep++;
-                        }
+                while (true) {
+                    if (typeof introItems[nextStep] == 'undefined') {
+                        break;
+                    } else {
+                        nextStep++;
                     }
-
-                    introItems[nextStep] = {
-                        element: currentElement,
-                        intro: currentElement.getAttribute('data-intro'),
-                        step: nextStep + 1,
-                        tooltipClass: currentElement.getAttribute('data-tooltipClass'),
-                        highlightClass: currentElement.getAttribute('data-highlightClass'),
-                        position: currentElement.getAttribute('data-position') || this._options.tooltipPosition
-                    };
                 }
+
+                introItems[nextStep] = {
+                    element: currentElement,
+                    intro: currentElement.getAttribute('data-intro'),
+                    step: nextStep + 1,
+                    tooltipClass: currentElement.getAttribute('data-tooltipClass'),
+                    highlightClass: currentElement.getAttribute('data-highlightClass'),
+                    position: currentElement.getAttribute('data-position') || this._options.tooltipPosition
+                };
             }
         }
 
@@ -483,7 +482,7 @@
 
         arrowLayer.style.display = 'inherit';
 
-        if (typeof(helperNumberLayer) != 'undefined' && helperNumberLayer != null) {
+        if (typeof (helperNumberLayer) != 'undefined' && helperNumberLayer != null) {
             helperNumberLayer.style.top = null;
             helperNumberLayer.style.left = null;
         }
@@ -560,7 +559,7 @@
                 tooltipLayer.style.marginLeft = '-' + (tooltipOffset.width / 2) + 'px';
                 tooltipLayer.style.marginTop = '-' + (tooltipOffset.height / 2) + 'px';
 
-                if (typeof(helperNumberLayer) != 'undefined' && helperNumberLayer != null) {
+                if (typeof (helperNumberLayer) != 'undefined' && helperNumberLayer != null) {
                     helperNumberLayer.style.left = '-' + ((tooltipOffset.width / 2) + 18) + 'px';
                     helperNumberLayer.style.top = '-' + ((tooltipOffset.height / 2) + 18) + 'px';
                 }
@@ -1238,10 +1237,10 @@
      */
     function _getWinSize() {
         if (window.innerWidth != undefined) {
-            return {width: window.innerWidth, height: window.innerHeight};
+            return { width: window.innerWidth, height: window.innerHeight };
         } else {
             var D = document.documentElement;
-            return {width: D.clientWidth, height: D.clientHeight};
+            return { width: D.clientWidth, height: D.clientHeight };
         }
     }
 
@@ -1339,7 +1338,7 @@
             for (var i = 0, l = this._options.hints.length; i < l; i++) {
                 var currentItem = _cloneObject(this._options.hints[i]);
 
-                if (typeof(currentItem.element) === 'string') {
+                if (typeof (currentItem.element) === 'string') {
                     //grab the element with given selector from the page
                     currentItem.element = document.querySelector(currentItem.element);
                 }
